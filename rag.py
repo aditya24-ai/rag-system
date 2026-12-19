@@ -1,6 +1,12 @@
 from pypdf import PdfReader
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_huggingface import HuggingFaceEmbeddings
+
+model= HuggingFaceEmbeddings(
+    model_name='sentence-transformers/all-MiniLM-L6-V2',
+    encode_kwargs={"normalize_embeddings":True}
+)
 
 def read_pdf_file(file_name):
     docs=[]
@@ -17,6 +23,8 @@ def main():
         chunk_overlap=10
     )
     chunks=splitter.split_documents(docs)
+    texts=[chunk.page_content for chunk in chunks]
+    vectors=model.embed_documents(texts)
     print(len(docs))
     print(docs[0])
 if __name__=='__main__':
