@@ -1,0 +1,9 @@
+python-dotenv
+openai
+pypdf
+langchain-core
+langchain-text-splitters
+langchain-huggingface
+langchain-chroma
+sentence-transformers
+tiktoken
