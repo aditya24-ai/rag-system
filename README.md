@@ -1,6 +1,8 @@
 # Medical RAG System
 
-An end-to-end **Retrieval-Augmented Generation (RAG)** system that answers medical questions using information retrieved from PDF documents. This project combines semantic search, vector embeddings, and Large Language Models (LLMs) to generate context-aware, document-grounded responses.
+An end-to-end **Retrieval-Augmented Generation (RAG)** system that answers medical questions using information retrieved from PDF documents.
+
+This project combines semantic search, vector embeddings, a persistent vector database, and Large Language Models (LLMs) to generate context-aware, document-grounded responses.
 
 ## Overview
 
@@ -8,48 +10,48 @@ This project implements a complete RAG pipeline that extracts information from m
 
 When a user submits a question, the system retrieves the three most relevant document chunks using semantic similarity search and passes them as context to a Groq-hosted LLM.
 
-The LLM is instructed to answer using only the retrieved information and indicate when the available documents do not contain sufficient information.
+The LLM is instructed to answer using only the retrieved information, provide source references, and indicate when the available documents do not contain sufficient information.
 
 ## Architecture
 
 ```text
-             Medical PDF
-                  |
-                  v
-             PDF Loading
-                (PyPDF)
-                  |
-                  v
-           Document Objects
-               (LangChain)
-                  |
-                  v
-             Text Chunking
-      (RecursiveCharacterTextSplitter)
-                  |
-                  v
-            Text Embeddings
-         (all-MiniLM-L6-v2)
-                  |
-                  v
-          ChromaDB Vector Store
-                  |
-                  v
-             User Query
-                  |
-                  v
-           Similarity Search
-             (Top 3 Chunks)
-                  |
-                  v
-           Retrieved Context
-                  |
-                  v
-              Groq LLM
-           (GPT-OSS-20B)
-                  |
-                  v
-            Generated Answer
+                 Medical PDF
+                      |
+                      v
+                  PDF Loading
+                    (PyPDF)
+                      |
+                      v
+               Document Objects
+                  (LangChain)
+                      |
+                      v
+                 Text Chunking
+        (RecursiveCharacterTextSplitter)
+                      |
+                      v
+                Text Embeddings
+             (all-MiniLM-L6-v2)
+                      |
+                      v
+             ChromaDB Vector Store
+                      |
+                      v
+                  User Query
+                      |
+                      v
+                Similarity Search
+                 (Top 3 Chunks)
+                      |
+                      v
+               Retrieved Context
+                      |
+                      v
+                   Groq LLM
+                (GPT-OSS-20B)
+                      |
+                      v
+               Generated Answer
 ```
 
 ## Technologies Used
@@ -77,7 +79,7 @@ The LLM is instructed to answer using only the retrieved information and indicat
 - **Semantic Search:** Retrieves the three most relevant document chunks for a user query.
 - **Context-Aware Generation:** Supplies retrieved document content to the LLM.
 - **Source Information:** Preserves source filenames and page numbers in retrieved document metadata.
-- **Grounded Responses:** Instructs the LLM to answer using only the provided document context.
+- **Grounded Responses:** Instructs the LLM to answer using the provided document context.
 - **Interactive CLI:** Allows users to ask multiple questions in a single session.
 
 ## Project Structure
@@ -87,14 +89,12 @@ rag-system/
 │
 ├── rag.py              # Main RAG implementation
 ├── symptoms.pdf        # Medical reference PDF
-├── chroma/             # Persistent ChromaDB storage
-├── .env                # API credentials
-├── .gitignore          # Git ignored files
 ├── requirements.txt    # Python dependencies
+├── .gitignore          # Git ignored files
 └── README.md           # Project documentation
 ```
 
-**Note:** The `chroma/` directory is generated automatically when the vector database is initialized.
+**Note:** The `.env` file stores local API credentials, and the `chroma/` directory stores the persistent vector database. Both are excluded from version control through `.gitignore`.
 
 ## Installation and Setup
 
@@ -135,13 +135,7 @@ Upgrade pip:
 python -m pip install --upgrade pip
 ```
 
-Install the required packages:
-
-```bash
-pip install python-dotenv openai pypdf langchain-core langchain-text-splitters langchain-huggingface langchain-chroma sentence-transformers tiktoken
-```
-
-Alternatively, if you have a `requirements.txt` file:
+Install the project dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -197,7 +191,8 @@ The application will:
 ### Example Interaction
 
 ```text
-Ask Something (type "q" to terminate): What are the symptoms of Type 2 Diabetes?
+Ask Something (type "q" to terminate):
+What are the symptoms of Type 2 Diabetes?
 
 [Retrieved Context]
 
@@ -217,7 +212,7 @@ Ask Something (type "q" to terminate): q
 Good Luck!
 ```
 
-*The actual retrieved documents and generated response depend on the contents of the PDF.*
+*The actual retrieved documents, page numbers, distance scores, and generated response depend on the contents of the PDF.*
 
 ## Implementation Details
 
@@ -264,9 +259,9 @@ The vector database stores document embeddings and their associated metadata loc
 
 ### 4. Document IDs
 
-MD5 hashing is used to generate deterministic IDs from document chunk content.
+MD5 hashing generates deterministic IDs based on document chunk content.
 
-These IDs help identify existing chunks when adding documents to ChromaDB.
+These IDs are passed to ChromaDB when adding documents. Identical chunk content produces identical IDs, even if the chunks originate from different pages or documents. Therefore, this approach may need improvement when handling duplicate content across multiple sources.
 
 ### 5. Retrieval
 
@@ -291,9 +286,9 @@ The project communicates with Groq using the OpenAI-compatible Python SDK.
 |---|---|
 | Provider | Groq |
 | Model | `openai/gpt-oss-20b` |
-| API Interface | OpenAI-compatible SDK |
+| API Interface | OpenAI-compatible Python SDK |
 
-The retrieved document chunks are included in the system prompt as context. The model is instructed to avoid using information outside the supplied sources.
+The retrieved document chunks are included in the prompt as context. The model is instructed to avoid using information outside the supplied sources and to provide source references in its response.
 
 ## Limitations
 
@@ -302,6 +297,7 @@ The retrieved document chunks are included in the system prompt as context. The 
 - Prompt instructions alone cannot guarantee that every generated statement is supported by the documents.
 - The current implementation uses a configured PDF file rather than a multi-document management interface.
 - If the source PDF changes, outdated chunks may remain in the persistent vector database unless the collection is re-indexed.
+- The current MD5-based ID strategy can produce identical IDs for identical chunk content.
 - The system has not been validated for clinical use.
 
 ## Future Improvements
