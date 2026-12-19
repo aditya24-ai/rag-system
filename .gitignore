@@ -1,0 +1,110 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+.conda/
+virtualenv/
+
+# Environment Variables & Secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+secrets/
+credentials.json
+service-account*.json
+
+# Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.cache/
+.ipynb_checkpoints/
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*.rej
+
+# Testing & Coverage
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.tox/
+.nox/
+
+# Logs
+*.log
+logs/
+
+# IDE & Editors
+.idea/
+.vscode/
+*.sublime-workspace
+
+# Operating System
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Build & Distribution
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+pip-wheel-metadata/
+
+# ML Models
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+*.gguf
+*.bin
+
+# Datasets (optional)
+# data/
+# datasets/
+# raw_data/
+# processed_data/
+
+# Vector Databases (optional)
+# chroma_db/
+# chroma/
+# faiss_index/
+# vector_store/
+# qdrant_storage/
+# weaviate_data/
+
+# Local Databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Profiling
+.prof
+.profiler/
+*.lprof
