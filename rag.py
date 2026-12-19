@@ -26,8 +26,8 @@ client=OpenAI(api_key=os.getenv('GROQ_API_KEY'),
               base_url='https://api.groq.com/openai/v1')
 
 def llm(query, context):
-    system_prompt=f"""you are a medical informatio
-    I assistant. Answer the user's question using ONLY the provided source documents belov
+    system_prompt=f"""you are a medical information
+    AI assistant. Answer the user's question using ONLY the provided source documents below
     Rules you must follow:
     1. Base your answer ONLY on the provided sources. Do not use outside knowledge.
     2. If the sources don't contain enough information to answer, say exactly:
@@ -52,7 +52,6 @@ def llm(query, context):
     return response.choices[0].message.content
 
     
-
 def generate_id(docs):
     return[
         hashlib.md5(doc.page_content.encode()).hexdigest() for doc in docs
