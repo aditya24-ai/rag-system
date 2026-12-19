@@ -56,18 +56,18 @@ The LLM is instructed to answer using only the retrieved information, provide so
 
 ## Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| PyPDF | Extracting text from PDF documents |
-| LangChain | Document processing and text splitting |
-| Hugging Face | Loading and using embedding models |
-| Sentence Transformers | Generating text embeddings |
-| ChromaDB | Persistent vector storage and similarity search |
-| Groq API | Large Language Model inference |
-| OpenAI Python SDK | Communicating with the Groq API |
-| python-dotenv | Managing environment variables |
-| tiktoken | Token-based text splitting |
+| Technology            | Purpose                                         |
+| --------------------- | ----------------------------------------------- |
+| Python                | Core programming language                       |
+| PyPDF                 | Extracting text from PDF documents              |
+| LangChain             | Document processing and text splitting          |
+| Hugging Face          | Loading and using embedding models              |
+| Sentence Transformers | Generating text embeddings                      |
+| ChromaDB              | Persistent vector storage and similarity search |
+| Groq API              | Large Language Model inference                  |
+| OpenAI Python SDK     | Communicating with the Groq API                 |
+| python-dotenv         | Managing environment variables                  |
+| tiktoken              | Token-based text splitting                      |
 
 ## Features
 
@@ -212,7 +212,7 @@ Ask Something (type "q" to terminate): q
 Good Luck!
 ```
 
-*The actual retrieved documents, page numbers, distance scores, and generated response depend on the contents of the PDF.*
+_The actual retrieved documents, page numbers, distance scores, and generated response depend on the contents of the PDF._
 
 ## Implementation Details
 
@@ -238,10 +238,10 @@ The project uses:
 
 Configuration:
 
-| Parameter | Value |
-|---|---:|
-| Chunk size | 110 tokens |
-| Chunk overlap | 10 tokens |
+| Parameter     |      Value |
+| ------------- | ---------: |
+| Chunk size    | 110 tokens |
+| Chunk overlap |  10 tokens |
 
 Chunk overlap helps preserve contextual continuity between consecutive chunks.
 
@@ -249,11 +249,11 @@ Chunk overlap helps preserve contextual continuity between consecutive chunks.
 
 ChromaDB is configured with:
 
-| Configuration | Value |
-|---|---|
-| Collection name | `medical_data` |
-| Persistence directory | `./chroma` |
-| Distance metric | Cosine |
+| Configuration         | Value          |
+| --------------------- | -------------- |
+| Collection name       | `medical_data` |
+| Persistence directory | `./chroma`     |
+| Distance metric       | Cosine         |
 
 The vector database stores document embeddings and their associated metadata locally.
 
@@ -282,10 +282,10 @@ Chroma returns distance scores rather than similarity percentages. Lower cosine 
 
 The project communicates with Groq using the OpenAI-compatible Python SDK.
 
-| Configuration | Value |
-|---|---|
-| Provider | Groq |
-| Model | `openai/gpt-oss-20b` |
+| Configuration | Value                        |
+| ------------- | ---------------------------- |
+| Provider      | Groq                         |
+| Model         | `openai/gpt-oss-20b`         |
 | API Interface | OpenAI-compatible Python SDK |
 
 The retrieved document chunks are included in the prompt as context. The model is instructed to avoid using information outside the supplied sources and to provide source references in its response.
@@ -326,4 +326,4 @@ GitHub: [@aditya24-ai](https://github.com/aditya24-ai)
 
 ---
 
-*Built as a hands-on project to explore practical RAG architecture and LLM application development.*
+_Built as a hands-on project to explore practical RAG architecture and LLM application development._
