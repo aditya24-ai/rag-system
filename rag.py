@@ -8,6 +8,13 @@ model= HuggingFaceEmbeddings(
     encode_kwargs={"normalize_embeddings":True}
 )
 
+vectorstores=Chroma(
+    collection_name='medical_data',
+    embedding_function=model,
+    persist_directory='./chroma',
+    collection_metadata={'hnsw:space':"cosine"}
+)
+
 def read_pdf_file(file_name):
     docs=[]
     reader=PdfReader(file_name)
@@ -23,9 +30,11 @@ def main():
         chunk_overlap=10
     )
     chunks=splitter.split_documents(docs)
-    texts=[chunk.page_content for chunk in chunks]
-    vectors=model.embed_documents(texts)
-    print(len(docs))
-    print(docs[0])
+    vectorstores.add_documents(chunks)
+    all_docs=vectorstores.get()
+    #texts=[chunk.page_content for chunk in chunks]
+    #vectors=model.embed_documents(texts)
+    print(len(all_docs['documents']))
+    print(all_docs['documents'][0])
 if __name__=='__main__':
     main()
